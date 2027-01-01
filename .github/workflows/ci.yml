@@ -7,7 +7,9 @@ permissions:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    # Fixed, not `latest`: the Python version pinned below is not published for
+    # Ubuntu 26.04.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable

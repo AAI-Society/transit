@@ -1,5 +1,6 @@
-# Build
-FROM rust:1.90-slim AS build
+# Build. Bookworm is Debian 12, the same release as the runtime image below: a
+# binary linked against a newer glibc would not start there.
+FROM rust:1.90-slim-bookworm AS build
 WORKDIR /src
 COPY Cargo.toml Cargo.lock ./
 COPY src ./src
