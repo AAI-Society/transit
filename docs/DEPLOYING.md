@@ -63,8 +63,12 @@ The script asserts **both** halves and exits 1 if either fails, including the
 case where the attack stops working against the bare upstream. A demonstration
 that silently proves nothing is worse than no demonstration.
 
-The upstream's port is published in `docker-compose.yml` because the argument
-*is* the comparison and cannot be made without reaching the endpoint directly.
+Both containers use the host's network and listen on `127.0.0.1` only. The
+argument *is* the comparison and cannot be made without reaching the endpoint
+directly, but the hostile endpoint refuses to listen on any address that another
+machine could reach. On Docker Desktop, switch on "Enable host networking" in
+the settings first.
+
 That is not a deployment topology. A real one publishes the guard and leaves
 the upstream reachable only from it.
 
